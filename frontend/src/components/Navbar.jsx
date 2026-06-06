@@ -11,13 +11,13 @@ export default function Navbar() {
 
         {/* ── Unique Logo ── */}
         <Link to="/" className="flex items-center gap-3 group">
-          {/* Hexagon icon badge — unique to ScholAI */}
+          {/* Hexagon icon badge — unique to Paper Pilot */}
           <div className="logo-icon group-hover:rotate-12 transition-transform duration-300" />
 
           {/* Wordmark */}
           <span className="logo-mark">
-            <span className="logo-s">Schol</span>
-            <span className="logo-glyph">AI</span>
+            <span className="logo-s">Paper </span>
+            <span className="logo-glyph">Pilot</span>
           </span>
 
           {/* Pulse dot — active indicator */}

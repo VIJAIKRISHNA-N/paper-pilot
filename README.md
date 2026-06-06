@@ -1,4 +1,4 @@
-# ScholAI — AI-Powered Academic Research Assistant
+# Paper Pilot — AI-Powered Academic Research Assistant
 
 > Upload a research paper PDF → Get AI-generated summaries, literature reviews, viva questions, and PowerPoint presentations using a RAG pipeline.
 
@@ -118,4 +118,4 @@ The backend auto-detects which key is set in `.env`:
 
 ---
 
-ScholAI © 2026
+Paper Pilot © 2026

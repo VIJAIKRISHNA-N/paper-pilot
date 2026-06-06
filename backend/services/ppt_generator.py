@@ -65,11 +65,11 @@ def add_title_slide(prs: Presentation, title_text: str, content_lines: list):
             p.font.color.rgb = LIGHT_GRAY
             p.alignment = PP_ALIGN.CENTER
 
-    # ScholAI watermark
+    # Paper Pilot watermark
     waterBox = slide.shapes.add_textbox(Inches(10.5), Inches(6.9), Inches(2.5), Inches(0.5))
     wtf = waterBox.text_frame
     wp = wtf.paragraphs[0]
-    wp.text = "ScholAI"
+    wp.text = "Paper Pilot"
     wp.font.size = Pt(10)
     wp.font.color.rgb = ACCENT_BLUE
     wp.alignment = PP_ALIGN.RIGHT
@@ -129,7 +129,7 @@ def add_content_slide(prs: Presentation, title_text: str, content_lines: list):
     waterBox = slide.shapes.add_textbox(Inches(10.5), Inches(6.9), Inches(2.5), Inches(0.5))
     wtf = waterBox.text_frame
     wp = wtf.paragraphs[0]
-    wp.text = "ScholAI"
+    wp.text = "Paper Pilot"
     wp.font.size = Pt(10)
     wp.font.color.rgb = ACCENT_BLUE
     wp.alignment = PP_ALIGN.RIGHT
@@ -183,7 +183,7 @@ def create_ppt(ppt_content: str, filename: str) -> str:
 
     if not slides_data:
         # Fallback: create a single slide with all content
-        slides_data = [("ScholAI Research Summary", ppt_content.split('\n')[:10])]
+        slides_data = [("Paper Pilot Research Summary", ppt_content.split('\n')[:10])]
 
     logger.info(f"Creating PPT with {len(slides_data)} slides")
 

@@ -266,7 +266,7 @@ export default function OutputBox({ title, content, isLoading, toolId = 'summary
         <span className="text-slate-600 text-xs">
           {content.split(/\s+/).length} words
         </span>
-        <span className="text-slate-700 text-xs">ScholAI output</span>
+        <span className="text-slate-700 text-xs">Paper Pilot output</span>
       </div>
     </div>
   )

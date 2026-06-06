@@ -10,7 +10,7 @@ from routes import upload, summarize, literature, viva, ppt, chat, compare, gaps
 from fastapi.staticfiles import StaticFiles
 import os
 
-app = FastAPI(title="ScholAI Backend", version="1.0.0")
+app = FastAPI(title="Paper Pilot Backend", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,7 +34,7 @@ app.mount("/outputs", StaticFiles(directory="outputs"), name="outputs")
 
 @app.get("/")
 def root():
-    return {"message": "ScholAI Backend is running!", "version": "1.0.0"}
+    return {"message": "Paper Pilot Backend is running!", "version": "1.0.0"}
 
 
 @app.get("/health")

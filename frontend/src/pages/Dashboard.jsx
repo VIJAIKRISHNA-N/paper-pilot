@@ -162,7 +162,7 @@ export default function Dashboard() {
         const url  = window.URL.createObjectURL(new Blob([res.data]))
         const link = document.createElement('a')
         link.href  = url
-        link.setAttribute('download', 'ScholAI_Presentation.pptx')
+        link.setAttribute('download', 'PaperPilot_Presentation.pptx')
         document.body.appendChild(link); link.click(); link.remove()
         window.URL.revokeObjectURL(url)
         setPptGenerated(true)
@@ -209,7 +209,7 @@ export default function Dashboard() {
           <div className="px-5 py-5 border-b border-white/[0.06]">
             <div className="flex items-center gap-2.5 mb-1">
               <div className="logo-icon" style={{ width: 28, height: 28, fontSize: 11 }} />
-              <span className="logo-mark text-base"><span className="logo-s">Schol</span><span className="logo-glyph">AI</span></span>
+              <span className="logo-mark text-base"><span className="logo-s">Paper </span><span className="logo-glyph">Pilot</span></span>
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse-glow ml-auto" />
             </div>
             <p className="text-slate-700 text-[10px] ml-10">Research Assistant</p>
@@ -463,7 +463,7 @@ export default function Dashboard() {
                               </div>
                               <div className="flex-1">
                                 <p className="text-emerald-300 font-bold">Presentation Downloaded!</p>
-                                <p className="text-slate-400 text-sm mt-0.5">ScholAI_Presentation.pptx saved to Downloads.</p>
+                                <p className="text-slate-400 text-sm mt-0.5">PaperPilot_Presentation.pptx saved to Downloads.</p>
                               </div>
                               <button onClick={() => handleGenerate(tab)}
                                 className="text-slate-400 hover:text-white text-sm border border-white/10 hover:border-white/25 px-4 py-2 rounded-xl transition-all">

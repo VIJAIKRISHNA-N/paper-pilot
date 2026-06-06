@@ -73,7 +73,7 @@ const steps = [
     icon: <Upload size={22} />,
     step: '01',
     title: 'Upload Your PDF',
-    desc: 'Drag and drop any research paper. ScholAI extracts, cleans, and chunks the text into semantic segments automatically.',
+    desc: 'Drag and drop any research paper. Paper Pilot extracts, cleans, and chunks the text into semantic segments automatically.',,
     color: '#22D3EE',
   },
   {
@@ -105,7 +105,7 @@ function HeroDemoCard() {
           <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
           <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
         </div>
-        <span className="text-slate-500 text-xs ml-2 font-mono">ScholAI — Summary</span>
+        <span className="text-slate-500 text-xs ml-2 font-mono">Paper Pilot — Summary</span>
         <div className="ml-auto w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
       </div>
 
@@ -173,7 +173,7 @@ export default function Home() {
         <h1 className="animate-slide-up text-5xl md:text-7xl font-black tracking-tight leading-tight mb-4 max-w-4xl" style={{ animationDelay: '0.15s' }}>
           Research Smarter
           <br />
-          <span className="gradient-text">with ScholAI</span>
+          <span className="gradient-text">with Paper Pilot</span>
         </h1>
 
         {/* Typewriter subtitle */}
@@ -346,7 +346,7 @@ export default function Home() {
                 Ready to analyze<br />your research paper?
               </h2>
               <p className="text-slate-500 mb-10 text-lg max-w-md mx-auto">
-                Upload your PDF and let ScholAI handle the heavy lifting — summaries, questions, reviews, and slides in minutes.
+                Upload your PDF and let Paper Pilot handle the heavy lifting — summaries, questions, reviews, and slides in minutes.
               </p>
               <Link
                 to="/dashboard"
@@ -366,11 +366,11 @@ export default function Home() {
           {/* Mini hex icon */}
           <div className="logo-icon" style={{ width: 22, height: 22, fontSize: 9 }} />
           <span className="logo-mark text-base">
-            <span className="logo-s">Schol</span>
-            <span className="logo-glyph">AI</span>
+            <span className="logo-s">Paper </span>
+            <span className="logo-glyph">Pilot</span>
           </span>
         </div>
-        <p className="text-slate-700 text-sm">ScholAI © 2026 — AI-Powered Academic Research Assistant</p>
+        <p className="text-slate-700 text-sm">Paper Pilot © 2026 — AI-Powered Academic Research Assistant</p>
         <p className="text-slate-800 text-xs mt-1">Built with RAG · FAISS · FastAPI · React</p>
       </footer>
     </div>
