@@ -174,4 +174,3 @@ After each tool generates output, Paper Pilot shows **real** metrics:
 
 ---
 
-Paper Pilot © 2026 — Built with RAG · FAISS · FastAPI · React
