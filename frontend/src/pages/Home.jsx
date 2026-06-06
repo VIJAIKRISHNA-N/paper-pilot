@@ -73,7 +73,7 @@ const steps = [
     icon: <Upload size={22} />,
     step: '01',
     title: 'Upload Your PDF',
-    desc: 'Drag and drop any research paper. Paper Pilot extracts, cleans, and chunks the text into semantic segments automatically.',,
+    desc: 'Drag and drop any research paper. Paper Pilot extracts, cleans, and chunks the text into semantic segments automatically.',
     color: '#22D3EE',
   },
   {
@@ -235,28 +235,7 @@ export default function Home() {
         </a>
       </section>
 
-      {/* ══════════════════ FEATURES ══════════════════ */}
-      <section id="features" className="py-28 px-6 relative">
-        <div className="max-w-6xl mx-auto">
-          {/* Section label */}
-          <div className="text-center mb-16">
-            <span className="badge badge-cyan mb-4 inline-flex">Four AI Tools</span>
-            <h2 className="text-4xl md:text-5xl font-black text-white mt-3">
-              Everything you need,<br />
-              <span className="gradient-text">from one PDF upload</span>
-            </h2>
-            <p className="text-slate-500 mt-5 max-w-lg mx-auto">
-              Our RAG pipeline extracts meaning from your paper and generates structured academic outputs using state-of-the-art language models.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {features.map((f, i) => (
-              <FeatureCard key={f.title} {...f} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ══════════════════ HOW IT WORKS ══════════════════ */}
       <section id="how-it-works" className="py-28 px-6 relative">

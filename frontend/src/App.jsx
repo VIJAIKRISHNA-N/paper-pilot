@@ -1,8 +1,16 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
+import Login from './pages/Login'
+import About from './pages/About'
+
+// ── Auth guard — redirects to /login if not logged in ─────────
+function ProtectedRoute({ children }) {
+  const user = localStorage.getItem('pp_user')
+  return user ? children : <Navigate to="/login" replace />
+}
 
 function App() {
   return (
@@ -22,8 +30,14 @@ function App() {
         }}
       />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/"          element={<Home />} />
+        <Route path="/login"     element={<Login />} />
+        <Route path="/about"     element={<About />} />
+        <Route path="/dashboard" element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } />
       </Routes>
     </Router>
   )
