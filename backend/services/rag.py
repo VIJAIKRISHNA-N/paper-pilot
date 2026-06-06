@@ -97,6 +97,32 @@ def get_context(query: str, top_k: int = 5) -> str:
     return context
 
 
+def get_context_with_metrics(query: str, top_k: int = 5):
+    """Retrieve context and return metrics (chunks, confidence) from FAISS."""
+    from services.vector_store import search_index_with_scores, get_total_chunks
+    query_embedding = embed_query(query)
+    chunks, distances = search_index_with_scores(query_embedding, top_k=top_k)
+    context = "\n\n---\n\n".join(chunks)
+
+    total_chunks  = get_total_chunks()
+    coverage_pct  = round((len(chunks) / total_chunks * 100), 1) if total_chunks > 0 else 0
+
+    # Convert L2 distances to 0-100 confidence (lower distance = higher confidence)
+    if distances:
+        avg_dist   = sum(distances) / len(distances)
+        confidence = round(max(0, min(100, (1 - avg_dist / 2) * 100)), 1)
+    else:
+        confidence = 0
+
+    metrics = {
+        "chunks_retrieved": len(chunks),
+        "total_chunks":     total_chunks,
+        "coverage_pct":     coverage_pct,
+        "confidence":       confidence,
+    }
+    return context, metrics
+
+
 def generate_with_groq(system_prompt: str, user_prompt: str) -> str:
     """Generate text using Groq (llama-3.3-70b-versatile)."""
     response = groq_client.chat.completions.create(
@@ -132,12 +158,13 @@ def generate_with_gemini(system_prompt: str, user_prompt: str) -> str:
     return response.text
 
 
-def generate_with_rag(query: str, task: str) -> str:
-    """Full RAG pipeline: retrieve context → generate with LLM."""
+def generate_with_rag(query: str, task: str) -> dict:
+    """Full RAG pipeline that returns output + real accuracy metrics."""
+    import time
     if not is_index_ready():
         raise ValueError("No PDF has been uploaded and processed. Please upload a PDF first.")
 
-    context = get_context(query, top_k=5)
+    context, metrics = get_context_with_metrics(query, top_k=5)
     system_prompt = SYSTEM_PROMPTS[task]
     user_prompt = f"""Context from research paper:
 {context}
@@ -146,11 +173,28 @@ Task: {query}
 
 Please generate the output based strictly on the context provided above."""
 
-    logger.info(f"Calling LLM for task: {task}")
+    logger.info(f"Calling LLM for task: {task} (with metrics)")
 
+    start = time.time()
     if USE_GROQ:
-        return generate_with_groq(system_prompt, user_prompt)
+        result = generate_with_groq(system_prompt, user_prompt)
+        model_used = "Groq · LLaMA 3.3-70B"
     elif USE_GEMINI:
-        return generate_with_gemini(system_prompt, user_prompt)
+        result = generate_with_gemini(system_prompt, user_prompt)
+        model_used = "Google · Gemini 1.5 Flash"
     else:
-        return generate_with_openai(system_prompt, user_prompt)
+        result = generate_with_openai(system_prompt, user_prompt)
+        model_used = "OpenAI · GPT-3.5 Turbo"
+    gen_time = round((time.time() - start) * 1000)
+
+    metrics.update({
+        "model":       model_used,
+        "gen_time_ms": gen_time,
+        "word_count":  len(result.split()),
+    })
+
+    return {"result": result, "metrics": metrics}
+
+
+# Alias used by route modules
+generate_with_rag_metrics = generate_with_rag

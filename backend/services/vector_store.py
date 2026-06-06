@@ -34,6 +34,25 @@ def search_index(query_embedding: np.ndarray, top_k: int = 5) -> list:
     return results
 
 
+def search_index_with_scores(query_embedding: np.ndarray, top_k: int = 5):
+    """Search FAISS and return (chunks, distances) for metrics calculation."""
+    global faiss_index, stored_chunks
+    if faiss_index is None or faiss_index.ntotal == 0:
+        return [], []
+    distances, indices = faiss_index.search(query_embedding, top_k)
+    results, dists = [], []
+    for idx, i in enumerate(indices[0]):
+        if 0 <= i < len(stored_chunks):
+            results.append(stored_chunks[i])
+            dists.append(float(distances[0][idx]))
+    return results, dists
+
+
+def get_total_chunks() -> int:
+    """Return total number of chunks in the index."""
+    return len(stored_chunks)
+
+
 def is_index_ready() -> bool:
     """Check if a FAISS index has been built."""
     return faiss_index is not None and faiss_index.ntotal > 0

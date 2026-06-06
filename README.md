@@ -1,45 +1,81 @@
-# Paper Pilot — AI-Powered Academic Research Assistant
+# ✈️ Paper Pilot — AI-Powered Academic Research Assistant
 
-> Upload a research paper PDF → Get AI-generated summaries, literature reviews, viva questions, and PowerPoint presentations using a RAG pipeline.
+> Upload a research paper PDF → Get AI-generated summaries, literature reviews, viva questions, presentations, research gap analysis, and conversational Q&A using a RAG pipeline.
 
 ---
 
-## 🏗️ Tech Stack
+## 🚀 Live Features
 
-| Layer | Technology |
+| Tool | Description |
 |---|---|
-| Frontend | React + Vite + Tailwind CSS |
-| Backend | FastAPI + Uvicorn |
-| Embeddings | Sentence Transformers (`all-MiniLM-L6-v2`) |
-| Vector DB | FAISS (in-memory) |
-| PDF Extraction | PyMuPDF (fitz) |
-| LLM | OpenAI GPT-3.5-turbo OR Google Gemini 1.5 Flash |
-| PPT Generation | python-pptx |
+| 📄 **Smart Summary** | 7-section structured academic summary |
+| 📚 **Literature Review** | Auto-generated markdown comparison table |
+| 🎓 **Viva Questions** | 15 categorized exam questions |
+| 📊 **PPT Generator** | Download a styled 10-slide `.pptx` |
+| 🔍 **Research Gaps** | Gap analysis + novelty score + future directions |
+| 💬 **Chat with Paper** | Multi-turn conversational Q&A |
+| ⚖️ **Compare Papers** | Upload 2–4 papers → structured comparison |
+| 📈 **Accuracy Metrics** | Real FAISS confidence scores + generation time per tool |
 
 ---
 
-## ⚡ Quick Start
+## 🛠️ Tech Stack
 
-### 1. Configure your API Key
+**Frontend:** React 19 · Vite 8 · Tailwind CSS · Axios · Lucide Icons  
+**Backend:** FastAPI · Uvicorn · PyMuPDF · Sentence Transformers · FAISS  
+**LLMs:** Groq LLaMA 3.3-70B → OpenAI GPT-3.5 → Google Gemini 1.5 Flash  
+**Auth:** localStorage-based login/signup (frontend)
 
-Edit `backend/.env`:
+---
 
-```env
-# Use ONE of these:
-OPENAI_API_KEY=sk-your-openai-key-here
-# OR
-# GEMINI_API_KEY=your-gemini-api-key-here
+## ⚙️ Setup & Run
+
+### Prerequisites
+- Python 3.10+
+- Node.js 18+
+- A free [Groq API key](https://console.groq.com/keys)
+
+---
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/VIJAIKRISHNA-N/paper-pilot.git
+cd paper-pilot
 ```
 
-### 2. Start the Backend
+---
+
+### 2. Backend Setup
 
 ```bash
 cd backend
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
 ```
 
-### 3. Start the Frontend
+Create a `.env` file inside `backend/`:
+
+```env
+# Required — get free key at https://console.groq.com/keys
+GROQ_API_KEY=your_groq_api_key_here
+
+# Optional fallbacks
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+```
+
+Start the backend:
+
+```bash
+python -m uvicorn main:app --reload --port 8000
+```
+
+Backend runs at → `http://localhost:8000`  
+API docs at → `http://localhost:8000/docs`
+
+---
+
+### 3. Frontend Setup
 
 ```bash
 cd frontend
@@ -47,75 +83,95 @@ npm install
 npm run dev
 ```
 
-- Frontend → http://localhost:5173  
-- Backend  → http://localhost:8000  
-- API Docs → http://localhost:8000/docs
+Frontend runs at → `http://localhost:5173`
+
+---
+
+### 4. Open the App
+
+1. Go to `http://localhost:5173`
+2. Click **Launch App** → Sign up or use **Demo Account**
+3. Upload a research paper PDF
+4. Pick any AI tool from the sidebar
 
 ---
 
 ## 📁 Project Structure
 
 ```
-scholai/
+paper-pilot/
 ├── backend/
-│   ├── main.py
-│   ├── routes/         upload, summarize, literature, viva, ppt
-│   ├── services/       extractor, preprocessor, embedder, vector_store, rag, ppt_generator
-│   ├── uploads/        (PDF files saved here)
-│   ├── outputs/        (Generated PPT files)
-│   ├── .env            API keys
-│   └── requirements.txt
+│   ├── main.py                  ← FastAPI entry point
+│   ├── requirements.txt
+│   ├── .env                     ← API keys (DO NOT commit)
+│   ├── routes/
+│   │   ├── summarize.py
+│   │   ├── literature.py
+│   │   ├── viva.py
+│   │   ├── ppt.py
+│   │   ├── gaps.py
+│   │   ├── chat.py
+│   │   ├── compare.py
+│   │   └── upload.py
+│   └── services/
+│       ├── rag.py               ← RAG pipeline + metrics
+│       ├── vector_store.py      ← FAISS index + similarity scores
+│       ├── embedder.py          ← Sentence Transformers
+│       └── ppt_generator.py     ← python-pptx
+│
 └── frontend/
+    ├── index.html
+    ├── package.json
     └── src/
-        ├── components/ Navbar, UploadCard, OutputBox, FeatureCard, DownloadButton, LoadingSpinner
-        └── pages/      Home, Dashboard
+        ├── App.jsx              ← Routes + auth guard
+        ├── index.css            ← Premium black design system
+        ├── pages/
+        │   ├── Home.jsx
+        │   ├── Login.jsx
+        │   ├── Dashboard.jsx
+        │   └── About.jsx
+        └── components/
+            ├── Navbar.jsx
+            ├── UploadCard.jsx
+            ├── OutputBox.jsx
+            ├── ChatBox.jsx
+            ├── MetricsCard.jsx  ← Accuracy metrics display
+            ├── MultiUploadCard.jsx
+            └── LoadingSpinner.jsx
 ```
 
 ---
 
-## 🔁 End-to-End Flow
+## 🔑 API Key Priority
 
-1. User uploads PDF → FastAPI saves it, extracts text with PyMuPDF
-2. Text is cleaned and chunked (500-word chunks, 50-word overlap)
-3. Sentence Transformer generates embeddings → FAISS index built
-4. User clicks Generate → query embedded → FAISS finds top-5 chunks
-5. Context + prompt sent to GPT / Gemini → structured output returned
-6. For PPT: python-pptx creates a styled `.pptx` file → auto-downloaded
+The backend auto-detects which LLM to use in this priority order:
 
----
+```
+Groq (LLaMA 3.3-70B)  →  OpenAI (GPT-3.5)  →  Gemini (1.5 Flash)
+```
 
-## 🔑 Switching Between OpenAI and Gemini
-
-The backend auto-detects which key is set in `.env`:
-- If `OPENAI_API_KEY` is set → uses GPT-3.5-turbo
-- If only `GEMINI_API_KEY` is set → uses Gemini 1.5 Flash
+At least **one** key must be set in `.env` for AI features to work.
 
 ---
 
-## 📋 API Endpoints
+## 📊 Accuracy Metrics
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/upload` | Upload and index a PDF |
-| GET | `/api/summarize` | Generate structured summary |
-| GET | `/api/literature` | Generate literature review table |
-| GET | `/api/viva` | Generate 15 viva questions |
-| GET | `/api/generate-ppt` | Download PowerPoint file |
-| GET | `/docs` | Interactive Swagger API docs |
+After each tool generates output, Paper Pilot shows **real** metrics:
 
----
-
-## ✅ Demo Checklist
-
-- [ ] Landing page loads with animations  
-- [ ] PDF upload works with drag & drop  
-- [ ] Summary generated from paper content  
-- [ ] Viva questions are paper-specific  
-- [ ] Literature review table is formatted  
-- [ ] PPT file auto-downloads  
-- [ ] Loading spinners on all API calls  
-- [ ] Toast notifications for success/error  
+- **FAISS Retrieval Confidence** — derived from L2 similarity distances
+- **Paper Coverage** — % of indexed chunks actually used
+- **Generation Time** — actual LLM response time in ms/s
+- **Model Used** — which LLM handled the request
+- **Word Count** — output length
 
 ---
 
-Paper Pilot © 2026
+## 🔒 Security Notes
+
+- The `.env` file is in `.gitignore` — **never commit your API keys**
+- User auth is localStorage-based (frontend only) — suitable for demos
+- PDFs are processed in-memory and not stored permanently
+
+---
+
+Paper Pilot © 2026 — Built with RAG · FAISS · FastAPI · React

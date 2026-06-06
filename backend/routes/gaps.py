@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
-from services.rag import get_context, USE_GROQ, USE_GEMINI
+from services.rag import get_context_with_metrics, USE_GROQ, USE_GEMINI
 from services.vector_store import is_index_ready
-import os, logging
+import os, logging, time
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -82,20 +82,26 @@ async def identify_research_gaps():
         )
 
     try:
-        # Use a broad query targeting limitations and future work
-        query   = "limitations future work research gaps open problems challenges unsolved directions"
-        context = get_context(query, top_k=6)
+        query = "limitations future work research gaps open problems challenges unsolved directions"
+        context, metrics = get_context_with_metrics(query, top_k=6)
 
         logger.info("Generating research gap analysis...")
+        start = time.time()
 
         if USE_GROQ:
             gaps = _gaps_groq(context)
+            metrics["model"] = "Groq · LLaMA 3.3-70B"
         elif USE_GEMINI:
             gaps = _gaps_gemini(context)
+            metrics["model"] = "Google · Gemini 1.5 Flash"
         else:
             gaps = _gaps_openai(context)
+            metrics["model"] = "OpenAI · GPT-3.5 Turbo"
 
-        return {"gaps": gaps}
+        metrics["gen_time_ms"] = round((time.time() - start) * 1000)
+        metrics["word_count"]  = len(gaps.split())
+
+        return {"gaps": gaps, "metrics": metrics}
 
     except HTTPException:
         raise

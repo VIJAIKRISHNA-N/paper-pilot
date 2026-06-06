@@ -12,6 +12,7 @@ import UploadCard from '../components/UploadCard'
 import OutputBox from '../components/OutputBox'
 import ChatBox from '../components/ChatBox'
 import MultiUploadCard from '../components/MultiUploadCard'
+import MetricsCard from '../components/MetricsCard'
 
 const API_BASE = 'http://localhost:8000/api'
 
@@ -117,6 +118,7 @@ export default function Dashboard() {
   const [pdfName, setPdfName]           = useState('')
   const [activeTab, setActiveTab]       = useState('summary')
   const [outputs, setOutputs]           = useState({ summary: '', literature: '', viva: '', ppt: '', gaps: '' })
+  const [metrics, setMetrics]           = useState({ summary: null, literature: null, viva: null, gaps: null })
   const [loadingTab, setLoadingTab]     = useState(null)
   const [pptGenerated, setPptGenerated] = useState(false)
   const [stepIndex, setStepIndex]       = useState(0)
@@ -150,6 +152,7 @@ export default function Dashboard() {
     setPdfUploaded(true)
     setPdfName(filename)
     setOutputs({ summary: '', literature: '', viva: '', ppt: '', gaps: '' })
+    setMetrics({ summary: null, literature: null, viva: null, gaps: null })
     setPptGenerated(false)
   }
 
@@ -170,6 +173,9 @@ export default function Dashboard() {
       } else {
         const res = await axios.get(`${API_BASE}${tab.endpoint}`, { timeout: 120000 })
         setOutputs(prev => ({ ...prev, [tab.id]: res.data[tab.responseKey] }))
+        if (res.data.metrics) {
+          setMetrics(prev => ({ ...prev, [tab.id]: res.data.metrics }))
+        }
         toast.success(`✅ ${tab.label} generated!`)
       }
     } catch (err) {
@@ -479,6 +485,13 @@ export default function Dashboard() {
                             toolId={tab.id === 'gaps' ? 'summary' : tab.id}
                             stepIndex={stepIndex}
                           />
+                          {/* Metrics card — shown after output is ready */}
+                          {!tabIsLoading && output && metrics[tab.id] && (
+                            <MetricsCard
+                              metrics={metrics[tab.id]}
+                              toolColor={tab.hex}
+                            />
+                          )}
                         </div>
                       )
                     })}
